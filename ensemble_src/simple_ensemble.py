@@ -20,13 +20,11 @@ def _to_cache(pkv: Any):
         return pkv
     if len(pkv) == 0 or all(layer is None for layer in pkv):
         return None
-    # Some models return tuples where some layers are None during prefill;
-    # build a DynamicCache layer-by-layer, skipping Nones.
     cache = DynamicCache()
     for layer_idx, layer in enumerate(pkv):
         if layer is None:
             continue
-        k, v = layer  # must be a (key, value) tuple
+        k, v = layer
         cache.update(k, v, layer_idx=layer_idx)
     return cache
 

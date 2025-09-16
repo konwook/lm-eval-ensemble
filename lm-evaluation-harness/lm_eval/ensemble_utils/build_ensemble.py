@@ -29,7 +29,6 @@ def build(root: str, k: int) -> str:
     (tmp_dir_path / "config.json").write_text(json.dumps(cfg))
 
     # Copy the implementation file into the temp model dir.
-    # The file is expected at repo_root/ensemble_src/simple_ensemble.py
     repo_root = Path(__file__).resolve().parents[3]
     src_simple = repo_root / "ensemble_src" / "simple_ensemble.py"
     if not src_simple.exists():
