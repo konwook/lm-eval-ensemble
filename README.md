@@ -4,7 +4,8 @@ Simple modification of `lm-evaluation-harness` to support evaluating ensembles o
 
 ## Setup
 ```
-uv TODO
+uv sync
+source .venv/bin/activate
 ```
 
 ## Changes
